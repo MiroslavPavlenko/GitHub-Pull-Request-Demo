@@ -6,17 +6,19 @@
 /* This file describes the interface for the Image class.
 /* The Image class is a wrapper around the procedural ImageLib image type.
 /* It provides constructors, destructors, operator overloads and helper methods
-/* to read, write, access, and manipulate gif images in memory. 
+/* to read, write, access, and manipulate gif images in memory.
 /*
 /*****************************************************************/
 
 #pragma once
 
+// BUG: missing ImageLib in repo please add it
 #include "ImageLib.h"
 #include <ostream>
 #include <string>
 
-class Image {
+class Image
+{
 
 	/*
 	operator<<     : Outputs basic information about an Image.
@@ -24,10 +26,9 @@ class Image {
 	Postconditions : The number of rows and columns of other have been written
 					 to the output stream. The image is not modified.
 	*/
-	friend ostream& operator<<(ostream& out, const Image& other);
+	friend ostream &operator<<(ostream &out, const Image &other);
 
 public:
-	
 	/*
 	Image(filename) : Constructs an Image by reading data from a GIF file.
 	Preconditions   : fileName refers to a valid gif file that can be read.
@@ -61,9 +62,9 @@ public:
 	/*
 	operator=      : Assigns one image to another using a deep copy.
 	Preconditions  : other contains a valid Image.
-	Postconditions : this image becomes a deep copy of other. 
+	Postconditions : this image becomes a deep copy of other.
 	*/
-	const Image& operator=(const Image& other);
+	const Image &operator=(const Image &other);
 
 	/*
 	getNumRows     : Provides the number of rows in the Image.
@@ -78,7 +79,7 @@ public:
 	Postconditions : Returns the number of columns in the Image.
 	*/
 	int getNumCols() const;
-	
+
 	/*
 	getPixel       : Provides access to a specific pixel in the Image.
 	Preconditions  : None
@@ -100,7 +101,7 @@ public:
 	Preconditions  : fileName is a valid output file name.
 					 This Image contains valid image data.
 	Postconditions : The Image has been written to a GIF file with the specified name.
- 	*/
+	*/
 	void writeImage(const string &filename) const;
 
 	/*
@@ -110,21 +111,21 @@ public:
 					 and a non-null pixel pointer; otherwise returns false.
 	*/
 	bool isValid() const;
-	
+
 	/*
 	operator==     : Compares two Images for pixel-by-pixel equality.
 	Preconditions  : None
 	Postconditions : Returns true if all corresponding pixels in the two images
 					 have identical color values; otherwise returns false.
 	*/
-	bool operator==(const Image& other) const;
+	bool operator==(const Image &other) const;
 
 	/*
 	operator!=     : Determines whether two Images are not equal.
 	Preconditions  : None.
 	Postconditions : Returns true if the image are not equal; otherwise returns false.
 	*/
-	bool operator!=(const Image& other) const;
+	bool operator!=(const Image &other) const;
 
 	/*
 	operator>      : Compares two Images based on total pixel count.
@@ -132,7 +133,7 @@ public:
 	Postconditions : Returns true if this Images contains more total pixels than other;
 					 otherwise returns false.
 	*/
-	bool operator>(const Image& other) const;
+	bool operator>(const Image &other) const;
 
 	/*
 	operator<      : Compares two Images based on total pixel count.
@@ -140,8 +141,8 @@ public:
 	Postconditions : Returns true if this image contains fewer total pixels than other;
 					 otherwise returns false.
 	*/
-	bool operator<(const Image& other) const;
-	
+	bool operator<(const Image &other) const;
+
 	/*
 	mirror         : Creates a horizontally mirrored copy of the Image.
 	Preconditions  : This Image contains valid image data.
@@ -157,7 +158,7 @@ private:
 	inBounds       : Checks whether a row & col index is within the Image bounds
 	Preconditions  : This Image has been properly initialized
 	Postconditions : Returns true if 0 <= row < getNumRows and 0 <= col < getNumCols;
-				     otherwise returns false
+					 otherwise returns false
 	*/
 	bool inBounds(int row, int col) const;
 };
